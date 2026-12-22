@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-ai-sdk"
+version = "0.1.0"
+description = "Official Python telemetry & security monitoring SDK for SENTINEL AI."
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.25.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]

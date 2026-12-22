@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "SENTINEL AI REST API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Local authenticated API collection for SENTINEL AI."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8765/api/v1" },
+    { "key": "ipcToken", "value": "dev-local-sentinel-token" },
+    { "key": "jwtToken", "value": "" },
+    { "key": "sdkKey", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Setup Initial Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Sentinel-Token", "value": "{{ipcToken}}" }
+        ],
+        "url": "{{baseUrl}}/auth/setup",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"secadmin\",\n  \"full_name\": \"Security Admin\",\n  \"password\": \"StrongPassword!2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Register AI Application",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Sentinel-Token", "value": "{{ipcToken}}" },
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "url": "{{baseUrl}}/applications",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Local Ollama Copilot\",\n  \"environment\": \"local\",\n  \"app_type\": \"llm_service\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ingest SDK Monitoring Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Sentinel-App-Key", "value": "{{sdkKey}}" }
+        ],
+        "url": "{{baseUrl}}/events/ingest",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"provider\": \"ollama\",\n  \"model_name\": \"llama3.2\",\n  \"status\": \"success\",\n  \"latency_ms\": 125.4,\n  \"prompt_tokens\": 80,\n  \"completion_tokens\": 40\n}"
+        }
+      }
+    },
+    {
+      "name": "Dashboard Overview",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-Sentinel-Token", "value": "{{ipcToken}}" },
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "url": "{{baseUrl}}/dashboard/overview"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@sentinel-ai/sdk",
+  "version": "0.1.0",
+  "description": "Official JavaScript/TypeScript telemetry SDK for SENTINEL AI.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

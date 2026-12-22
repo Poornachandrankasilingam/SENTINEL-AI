@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --accent: #00f0ff;
+    --accent-glow: rgba(0, 240, 255, 0.35);
+    --glass-bg: rgba(5, 12, 29, 0.68);
+    --glass-border: rgba(0, 240, 255, 0.22);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    background-color: #020611;
+    color: #e2f1ff;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Subtle HUD scanline & vignette overlay */
+.hud-scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 240, 255, 0.016) 0px,
+      rgba(0, 240, 255, 0.016) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at center, transparent 52%, rgba(1, 4, 12, 0.72) 100%);
+}
+
+/* Glassmorphic metallic HUD panels */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(8, 17, 38, 0.76), rgba(3, 8, 20, 0.84));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-strong {
+  background: linear-gradient(145deg, rgba(7, 15, 34, 0.88), rgba(2, 6, 17, 0.93));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.68), inset 0 0 20px rgba(0, 240, 255, 0.04);
+}
+
+.glow-text {
+  text-shadow: 0 0 12px var(--accent-glow), 0 0 24px rgba(0, 240, 255, 0.15);
+}
+
+.active-nav {
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.16), transparent);
+  border-left: 3px solid #00f0ff;
+  color: #00f0ff;
+  box-shadow: inset 12px 0 20px -12px rgba(0, 240, 255, 0.45);
+}
+
+/* Custom slim cyan scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(2, 6, 17, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.65);
+}
+
+@keyframes ringExpand {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+    border-width: 4px;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.boot-ring {
+  animation: ringExpand 2.2s ease-out infinite;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.6;
+  }
+}
+
+.pulse-dot {
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+@keyframes waveBar {
+  0%,
+  100% {
+    height: 22%;
+  }
+  50% {
+    height: 95%;
+  }
+}
+
+.wave-bar {
+  animation: waveBar 0.7s ease-in-out infinite;
+}
+
+.wave-paused .wave-bar {
+  animation: none !important;
+  height: 20% !important;
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep {
+  animation: radarSpin 3.8s linear infinite;
+}
